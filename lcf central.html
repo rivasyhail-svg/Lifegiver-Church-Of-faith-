@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LCF Central - Lifegiver Church of Faith</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #D4AF37;
+            --deep-blue: #1a237e;
+            --royal-purple: #4a148c;
+            --white: #ffffff;
+            --light-gold: #f9f6e8;
+            --gradient-bg: linear-gradient(135deg, #1a237e 0%, #4a148c 100%);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--gradient-bg);
+            min-height: 100vh;
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.15;
+            background-image: radial-gradient(circle at 50% 50%, var(--gold) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .cross-overlay {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 80vh;
+            opacity: 0.03;
+            z-index: -1;
+            color: var(--gold);
+            pointer-events: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.15; }
+            50% { transform: scale(1.1); opacity: 0.2; }
+        }
+
+        header {
+            text-align: center;
+            padding: 2.5rem 1rem 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .church-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        .church-subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            letter-spacing: 3px;
+            font-weight: 300;
+            text-transform: uppercase;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(212, 175, 55, 0.5); }
+            to { text-shadow: 0 0 40px rgba(212, 175, 55, 0.9), 0 0 60px rgba(212, 175, 55, 0.6); }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeIn 1.2s ease-in;
+        }
+
+        .welcome-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+            font-weight: 600;
+        }
+
+        .welcome-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .highlight {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        /* Selection Section */
+        .selection-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 3rem 2rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .selection-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .selection-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .selection-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .selection-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--gold);
+        }
+
+        .card-desc {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        /* Prayer Section */
+        .prayer-section {
+            background: rgba(255, 255, 255, 0.97);
+            color: var(--deep-blue);
+            border-radius: 25px;
+            padding: 3.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            display: none;
+            animation: fadeInUp 0.8s ease-out;
+            position: relative;
+        }
+
+        .prayer-section.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .prayer-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .prayer-label {
+            display: inline-block;
+            padding: 0.6rem 2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+        }
+
+        .vip-label {
+            background: linear-gradient(135deg, var(--gold), #ffed4e);
+            color: var(--deep-blue);
+        }
+
+        .regular-label {
+            background: var(--deep-blue);
+            color: var(--white);
+        }
+
+        .prayer-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            color: var(--royal-purple);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .prayer-subtitle {
+            font-size: 1.1rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        .prayer-content {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            line-height: 2;
+            text-align: left;
+            margin: 2.5rem 0;
+            padding: 2.5rem;
+            background: linear-gradient(135deg, #fff9e6, #fff);
+            border-radius: 20px;
+            border-left: 6px solid var(--gold);
+            box-shadow: inset 0 0 30px rgba(212, 175, 55, 0.1);
+        }
+
+        .prayer-content p {
+            margin-bottom: 1.5rem;
+            text-indent: 2rem;
+        }
+
+        .amen {
+            font-size: 2rem;
+            color: var(--gold);
+            text-align: center;
+            margin-top: 2rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .prayer-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: var(--gold);
+            color: var(--deep-blue);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.4s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--royal-purple);
+            color: var(--royal-purple);
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            background: var(--royal-purple);
+            color: var(--white);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+        }
+
+        .btn-outline:hover {
+            background: var(--gold);
+            color: var(--deep-blue);
+        }
+
+        /* Bible Verse Section */
+        .verse-section {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(255, 255, 255, 0.05));
+            border-radius: 25px;
+            padding: 4rem 3rem;
+            text-align: center;
+            border: 2px solid var(--gold);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .verse-section::before {
+            content: '"';
+            position: absolute;
+            top: -30px;
+            left: 30px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 15rem;
+            color: rgba(212, 175, 55, 0.15);
+        }
+
+        .verse-header {
+            font-size: 1rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .verse-reference {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .verse-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            line-height: 1.7;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        .verse-highlight {
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+            display: block;
+            margin: 1rem 0;
+            font-size: 2.3rem;
+        }
+
+        .verse-translation {
+            font-size: 1rem;
+            opacity: 0.8;
+            font-style: italic;
+        }
+
+        .verse-divider {
+            width: 100px;
+            height: 2px;
+            background: var(--gold);
+            margin: 2rem auto;
+            opacity: 0.5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .footer-verse {
+            font-style: italic;
+            margin-top: 1rem;
+            color: var(--gold);
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .church-name { font-size: 2rem; }
+            .welcome-text { font-size: 1.6rem; }
+            .selection-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+            .verse-text { font-size: 1.5rem; }
+            .verse-highlight { font-size: 1.8rem; }
+            .prayer-content { font-size: 1.2rem; padding: 1.5rem; }
+            .prayer-section { padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <div class="cross-overlay">✝</div>
+
+    <header>
+        <h1 class="church-name">LCF Central</h1>
+        <p class="church-subtitle">Lifegiver Church of Faith</p>
+    </header>
+
+    <div class="container">
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <h2 class="welcome-text">
+                Welcome to the <span class="highlight">Presence of God</span>
+            </h2>
+            <p class="welcome-subtitle">Choose your path to encounter the Lord</p>
+        </section>
+
+        <!-- Selection Section -->
+        <section class="selection-section" id="selection-section">
+            <h3 class="selection-title">How would you like to connect today?</h3>
+            
+            <div class="selection-grid">
+                <div class="selection-card" onclick="showPrayer('vip')">
+                    <span class="card-icon">👑</span>
+                    <h4 class="card-title">VIP Member</h4>
+                    <p class="card-desc">For leaders and committed members seeking deeper surrender</p>
+                </div>
+                
+                <div class="selection-card" onclick="showPrayer('regular')">
+                    <span class="card-icon">🤝</span>
+                    <h4 class="card-title">Regular Attendee</h4>
+                    <p class="card-desc">For visitors beginning their journey of faith</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prayer Section -->
+        <section id="prayer-section" class="prayer-section">
+            <div class="prayer-header">
+                <span id="prayer-label" class="prayer-label">Member</span>
+                <h2 class="prayer-title" id="prayer-title">Prayer of Surrender</h2>
+                <p class="prayer-subtitle">A moment of intimate encounter with the Lord</p>
+            </div>
+            
+            <div class="prayer-content" id="prayer-text"></div>
+
+            <div class="amen">Amen 🙏</div>
+
+            <div class="prayer-actions">
+                <button class="btn" onclick="resetSelection()">Back to Selection</button>
+                <button class="btn btn-secondary" onclick="sharePrayer()">Share This Prayer</button>
+                <button class="btn btn-outline" onclick="newPrayer()">New Prayer</button>
+            </div>
+        </section>
+
+        <!-- Bible Verse Section -->
+        <section class="verse-section">
+            <div class="verse-header">Word of Life</div>
+            <div class="verse-reference">John 10:10 (NIV)</div>
+            <div class="verse-text">
+                "The thief comes only to steal and kill and destroy;
+                <span class="verse-highlight">I have come that they may have life, and have it to the full."</span>
+            </div>
+            <div class="verse-divider"></div>
+            <div class="verse-translation">— Jesus Christ</div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-logo">LCF Central</div>
+        <p>Lifegiver Church of Faith</p>
+        <p class="footer-verse">"Encounter the Lord, Experience Abundant Life"</p>
+    </footer>
+
+    <script>
+        const prayers = {
+            vip: [
+                {
+                    title: "Prayer of Total Surrender",
+                    content: `My Lord and my God,<br><br>
+                    I come before Your throne today with a heart fully surrendered. As a leader in Your house, I lay down every ambition, every plan, and every desire at Your feet. Take complete control of my life, my ministry, and my family.<br><br>
+                    Lord Jesus, I want to encounter You in the secret place. Let Your glory overwhelm me until I am transformed into Your image. Remove every veil that hinders me from seeing You face to face.<br><br>
+                    I surrender my schedules, my strategies, and my strength. Fill me with Your Holy Spirit until I overflow with Your presence. Let me be a vessel of honor, carrying the fire of revival to every life I touch.<br><br>
+                    Have Your way in me, Lord. Completely. Utterly. Unreservedly.<br><br>
+                    I love You, my King.`
+                },
+                {
+                    title: "Prayer for Deep Encounter",
+                    content: `Father God,<br><br>
+                    Draw me close to Your heart today. I am hungry for more of You—not just Your blessings, but Your very presence. I want to know the power of Your resurrection and the fellowship of Your sufferings.<br><br>
+                    As I serve in LCF Central, let me never lose the wonder of my first love. Keep me burning, keep me yearning, keep me returning to the place of intimacy with You.<br><br>
+                    I surrender my reputation, my comfort, and my control. I trust You with my future and the future of this church. Let Your kingdom come and Your will be done in every decision I make.<br><br>
+                    Encounter me, Lord. Transform me. Use me.<br><br>
+                    In the mighty name of Jesus,`
+                },
+                {
+                    title: "Prayer of Consecration",
+                    content: `Holy Spirit,<br><br>
+                    I consecrate myself to You today. Set me apart for Your glory and Your purposes alone. Let there be no compartment in my life that is off-limits to Your lordship.<br><br>
+                    I surrender my thought life, my relationships, my finances, and my dreams. Have Your way in every area. I want to be a living sacrifice, holy and pleasing to You.<br><br>
+                    Fill me afresh with Your power. Let signs and wonders follow my ministry. But above all, let me walk in love and humility, reflecting the character of Christ in all I do.<br><br>
+                    I am Yours, Lord. Completely Yours.<br><br>
+                    Amen and amen!`
+                }
+            ],
+            regular: [
+                {
+                    title: "Prayer of Welcome and Surrender",
+                    content: `Dear Heavenly Father,<br><br>
+                    Thank You for welcoming me into Your house today. I may be new here, but I know that You have called me by name. I surrender my life to You right now—my past, my present, and my future.<br><br>
+                    Lord Jesus, I want to encounter You personally. Don't let me just know about You; let me know You intimately. Reveal Yourself to me in ways I have never experienced before.<br><br>
+                    I give You my doubts, my fears, and my insecurities. Exchange them for Your peace, Your courage, and Your confidence. Teach me what it means to have abundant life in You.<br><br>
+                    Thank You for LCF Central. Bless this church and make me a blessing to others. I am excited to begin this journey of faith with You.<br><br>
+                    I surrender all,`
+                },
+                {
+                    title: "Prayer for New Beginnings",
+                    content: `Lord Jesus,<br><br>
+                    Today marks a new beginning in my walk with You. I come to You just as I am—broken, searching, and hungry for truth. I surrender every burden that has been weighing me down.<br><br>
+                    I believe that You came to give me life to the full. Not just existence, but abundant, overflowing, victorious life. I receive that promise today by faith.<br><br>
+                    Encounter me in Your Word. Encounter me in worship. Encounter me in the fellowship of Your people. Let this church be a place where I truly meet with You.<br><br>
+                    I give You my yes. I give You my heart. I give You my life.<br><br>
+                    With gratitude and hope,`
+                },
+                {
+                    title: "Prayer of Simple Trust",
+                    content: `Jesus,<br><br>
+                    I don't have all the answers, but I trust You. I don't know what the future holds, but I know who holds the future. Today, I simply surrender my life into Your capable hands.<br><br>
+                    Show me what it means to be born again. Teach me to walk in the Spirit. Help me grow in grace and in the knowledge of who You are.<br><br>
+                    I want to encounter Your love in a real and tangible way. Let me feel Your embrace and hear Your voice speaking peace to my heart.<br><br>
+                    Thank You for accepting me as I am. Thank You for the cross. Thank You for the empty tomb.<br><br>
+                    I am Yours, Lord. Now and forever.<br><br>
+                    Amen!`
+                }
+            ]
+        };
+
+        let currentType = '';
+        let currentPrayerIndex = 0;
+
+        // Check URL parameters on load
+        window.addEventListener('load', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const type = urlParams.get('type');
+            
+            if (type === 'vip' || type === 'regular') {
+                showPrayer(type);
+            }
+        });
+
+        function showPrayer(type) {
+            currentType = type;
+            currentPrayerIndex = Math.floor(Math.random() * prayers[type].length);
+            
+            const prayerData = prayers[type][currentPrayerIndex];
+            
+            const label = document.getElementById('prayer-label');
+            if (type === 'vip') {
+                label.className = 'prayer-label vip-label';
+                label.textContent = 'VIP Member';
+            } else {
+                label.className = 'prayer-label regular-label';
+                label.textContent = 'Regular Attendee';
+            }
+            
+            document.getElementById('prayer-title').textContent = prayerData.title;
+            document.getElementById('prayer-text').innerHTML = prayerData.content;
+            
+            document.getElementById('selection-section').style.display = 'none';
+            document.getElementById('prayer-section').classList.add('active');
+            
+            document.getElementById('prayer-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function resetSelection() {
+            document.getElementById('prayer-section').classList.remove('active');
+            document.getElementById('selection-section').style.display = 'block';
+            document.getElementById('selection-section').scrollIntoView({ behavior: 'smooth' });
+            
+            // Clear URL parameters
+            if (window.history.replaceState) {
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+        }
+
+        function newPrayer() {
+            showPrayer(currentType);
+        }
+
+        function sharePrayer() {
+            const prayerTitle = document.getElementById('prayer-title').textContent;
+            const prayerText = document.getElementById('prayer-text').innerText;
+            const shareText = `${prayerTitle}\n\n${prayerText}\n\n- From LCF Central (Lifegiver Church of Faith)`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: prayerTitle,
+                    text: shareText,
+                    url: window.location.href
+                }).catch(err => console.log('Error sharing:', err));
+            } else {
+                navigator.clipboard.writeText(shareText).then(() => {
+                    alert('Prayer copied to clipboard! 📖✨');
+                });
+            }
+        }
+    </script>
+</body>
+</html>
